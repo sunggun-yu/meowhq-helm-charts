@@ -99,7 +99,7 @@ jobs:
       - name: Install Helm
         uses: azure/setup-helm@v4
         with:
-          version: v3.13.0
+          version: v3.22.1
 
       - name: Checkout Repository
         uses: actions/checkout@v4
