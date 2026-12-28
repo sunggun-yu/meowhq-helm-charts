@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/sunggun-yu/meowhq-helm-charts/compare/meowhq-istio-v1.0.1...meowhq-istio-v1.0.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* pull Istio charts from blob.istio.io ([#273](https://github.com/sunggun-yu/meowhq-helm-charts/issues/273)) ([75a645f](https://github.com/sunggun-yu/meowhq-helm-charts/commit/75a645fc86a608555cf77c71f7ff60249df82f98))
+
 ## [1.0.1](https://github.com/sunggun-yu/meowhq-helm-charts/compare/meowhq-istio-v1.0.0...meowhq-istio-v1.0.1) (2025-02-24)
 
 
