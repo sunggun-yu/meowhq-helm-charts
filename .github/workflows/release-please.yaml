@@ -113,38 +113,24 @@ jobs:
             helm package $dir --dependency-update --destination $PUBLISH_DIR
           done
 
-      - name: Publish Charts to repository
-        id: push-charts-repository
+      # zot is only reachable from the LAN, so this needs the self-hosted runner.
+      # ZOT_REGISTRY is the host only, without https:// or a path.
+      # ZOT_PASSWORD is the 1Password item k8s-registry, field push-password.
+      - name: Publish Charts to zot
+        id: push-charts-zot
+        env:
+          ZOT_REGISTRY: ${{ secrets.ZOT_REGISTRY }}
+          ZOT_USERNAME: pusher
+          ZOT_PASSWORD: ${{ secrets.ZOT_PASSWORD }}
         run: |
-          # install helm plugin helm-push to publish chart to "repository"
-          helm plugin install https://github.com/chartmuseum/helm-push
-          
-          # Use a for loop to packaged each .tgz file in the $PUBLISH_DIR directory
-          for file in "$PUBLISH_DIR"/*.tgz; do
-            if [ -f "$file" ]; then
-              echo "Publishing $file to Helm Repository"
-              helm cm-push \
-                --username ${{ secrets.HELM_REPO_USERNAME }} \
-                --password ${{ secrets.HELM_REPO_PASSWORD }} \
-                $file \
-                https://chartmuseum.lab.meowhq.dev
-            fi
-          done
+          echo "$ZOT_PASSWORD" | helm registry login "$ZOT_REGISTRY" \
+            --username "$ZOT_USERNAME" --password-stdin
 
-      - name: Publish Charts to OCI Registry
-        id: push-charts-oci
-        run: |
-          # login to oci registry
-          echo '${{ secrets.HARBOR_CICD_PASSWORD }}' | \
-          helm registry login --username '${{ secrets.HARBOR_CICD_USERNAME }}' \
-            --password-stdin \
-            harbor.lab.meowhq.dev
-          
-          # Use a for loop to packaged each .tgz file in the $PUBLISH_DIR directory
+          # push each packaged .tgz file in the $PUBLISH_DIR directory
           for file in "$PUBLISH_DIR"/*.tgz; do
             if [ -f "$file" ]; then
-              echo "Publishing $file to OCI Registry"
-              helm push $file oci://harbor.lab.meowhq.dev/charts
+              echo "Publishing $file to zot"
+              helm push "$file" "oci://$ZOT_REGISTRY/charts"
             fi
           done
 
