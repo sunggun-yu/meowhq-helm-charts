@@ -6,10 +6,10 @@ version: 1.0.2
 appVersion: 1.24.3
 dependencies:
   - name: base
-    version: 1.24.3
+    version: 1.24.6
     repository: https://blob.istio.io/istio-release/charts
     condition: base.enabled
   - name: istiod
     repository: https://blob.istio.io/istio-release/charts
-    version: 1.24.3
+    version: 1.24.6
     condition: istiod.enabled
