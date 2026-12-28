@@ -114,11 +114,12 @@ jobs:
           done
 
       # zot is only reachable from the LAN, so this needs the self-hosted runner.
+      # ZOT_REGISTRY is the host only, without https:// or a path.
       # ZOT_PASSWORD is the 1Password item k8s-registry, field push-password.
       - name: Publish Charts to zot
         id: push-charts-zot
         env:
-          ZOT_REGISTRY: zot.lab.meowhq.dev
+          ZOT_REGISTRY: ${{ secrets.ZOT_REGISTRY }}
           ZOT_USERNAME: pusher
           ZOT_PASSWORD: ${{ secrets.ZOT_PASSWORD }}
         run: |
