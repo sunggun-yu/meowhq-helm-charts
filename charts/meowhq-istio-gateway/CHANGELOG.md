@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/sunggun-yu/meowhq-helm-charts/compare/meowhq-istio-gateway-v1.0.3...meowhq-istio-gateway-v1.1.0) (2026-12-29)
+
+
+### Features
+
+* **istio:** upgrade to Istio 1.26.8 ([#277](https://github.com/sunggun-yu/meowhq-helm-charts/issues/277)) ([e89d7d6](https://github.com/sunggun-yu/meowhq-helm-charts/commit/e89d7d6ebafded2917ca38938ff05cae0c53b08b))
+
 ## [1.0.3](https://github.com/sunggun-yu/meowhq-helm-charts/compare/meowhq-istio-gateway-v1.0.2...meowhq-istio-gateway-v1.0.3) (2026-12-28)
 
 
