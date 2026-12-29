@@ -3,8 +3,8 @@ name: meowhq-istio-gateway
 description: A Parent Helm chart that configures Istio Ingress Gateway
 type: application
 version: 1.0.3
-appVersion: 1.24.3
+appVersion: 1.26.8
 dependencies:
   - name: gateway
     repository: https://blob.istio.io/istio-release/charts
-    version: 1.24.3
+    version: 1.26.8

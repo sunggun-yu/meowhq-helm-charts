@@ -3,13 +3,13 @@ name: meowhq-istio
 description: A Helm chart that configures Istio CRD and Istiod
 type: application
 version: 1.0.2
-appVersion: 1.24.3
+appVersion: 1.26.8
 dependencies:
   - name: base
-    version: 1.24.3
+    version: 1.26.8
     repository: https://blob.istio.io/istio-release/charts
     condition: base.enabled
   - name: istiod
     repository: https://blob.istio.io/istio-release/charts
-    version: 1.24.3
+    version: 1.26.8
     condition: istiod.enabled
