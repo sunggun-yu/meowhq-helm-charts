@@ -2,7 +2,7 @@ apiVersion: v2
 name: meowhq-istio
 description: A Helm chart that configures Istio CRD and Istiod
 type: application
-version: 1.3.0
+version: 1.4.0
 appVersion: 1.32.2
 dependencies:
   - name: base
