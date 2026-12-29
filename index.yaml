@@ -2,6 +2,25 @@ apiVersion: v1
 entries:
   meowhq-istio:
   - apiVersion: v2
+    appVersion: 1.32.2
+    created: "2026-12-29T02:14:09.554730046Z"
+    dependencies:
+    - condition: base.enabled
+      name: base
+      repository: https://blob.istio.io/istio-release/charts
+      version: 1.32.2
+    - condition: istiod.enabled
+      name: istiod
+      repository: https://blob.istio.io/istio-release/charts
+      version: 1.32.2
+    description: A Helm chart that configures Istio CRD and Istiod
+    digest: 39df9b307ba0aa6cd3927b533dda5b62b2b2f15ef2b4533794a9eb616e23b868
+    name: meowhq-istio
+    type: application
+    urls:
+    - https://github.com/sunggun-yu/meowhq-helm-charts/releases/download/meowhq-istio-1.4.0/meowhq-istio-1.4.0.tgz
+    version: 1.4.0
+  - apiVersion: v2
     appVersion: 1.30.10
     created: "2026-12-29T01:59:15.173158631Z"
     dependencies:
@@ -116,6 +135,20 @@ entries:
     - https://github.com/sunggun-yu/meowhq-helm-charts/releases/download/meowhq-istio-0.0.0/meowhq-istio-0.0.0.tgz
     version: 0.0.0
   meowhq-istio-gateway:
+  - apiVersion: v2
+    appVersion: 1.32.2
+    created: "2026-12-29T02:14:09.718446688Z"
+    dependencies:
+    - name: gateway
+      repository: https://blob.istio.io/istio-release/charts
+      version: 1.32.2
+    description: A Parent Helm chart that configures Istio Ingress Gateway
+    digest: f4b35f2ed8660ef07c7320b58e95fdae00dfc22f180df6748a4336513297c81d
+    name: meowhq-istio-gateway
+    type: application
+    urls:
+    - https://github.com/sunggun-yu/meowhq-helm-charts/releases/download/meowhq-istio-gateway-1.4.0/meowhq-istio-gateway-1.4.0.tgz
+    version: 1.4.0
   - apiVersion: v2
     appVersion: 1.30.10
     created: "2026-12-29T01:59:15.362164182Z"
@@ -241,4 +274,4 @@ entries:
     urls:
     - https://github.com/sunggun-yu/meowhq-helm-charts/releases/download/meowhq-nginx-1.9.1/meowhq-nginx-1.9.1.tgz
     version: 1.9.1
-generated: "2026-12-29T01:59:15.362228281Z"
+generated: "2026-12-29T02:14:09.718509809Z"
