@@ -1,5 +1,20 @@
 apiVersion: v1
 entries:
+  meowhq-argocd:
+  - apiVersion: v2
+    appVersion: 6.0.0
+    created: "2026-12-30T17:02:35.230989578Z"
+    dependencies:
+    - name: argo-cd
+      repository: https://argoproj.github.io/argo-helm
+      version: 6.11.1
+    description: A Helm chart for argocd
+    digest: 0bf9e537a38d4d3d8e8af2e5434abbaa08fe5ac875986872abfab927e8447ac5
+    name: meowhq-argocd
+    type: application
+    urls:
+    - https://github.com/sunggun-yu/meowhq-helm-charts/releases/download/meowhq-argocd-0.11.1/meowhq-argocd-0.11.1.tgz
+    version: 0.11.1
   meowhq-istio:
   - apiVersion: v2
     appVersion: 1.32.2
@@ -274,4 +289,4 @@ entries:
     urls:
     - https://github.com/sunggun-yu/meowhq-helm-charts/releases/download/meowhq-nginx-1.9.1/meowhq-nginx-1.9.1.tgz
     version: 1.9.1
-generated: "2026-12-29T02:14:09.718509809Z"
+generated: "2026-12-30T17:02:35.231015567Z"
