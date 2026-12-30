@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/sunggun-yu/meowhq-helm-charts/compare/meowhq-argocd-v0.11.0...meowhq-argocd-v0.11.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **meowhq-argocd:** use external-secrets v1 ([#285](https://github.com/sunggun-yu/meowhq-helm-charts/issues/285)) ([d65f41b](https://github.com/sunggun-yu/meowhq-helm-charts/commit/d65f41b3e54a4a688c712c1b1271067990c88c96))
+
 ## [0.11.0](https://github.com/sunggun-yu/meowhq-helm-charts/compare/meowhq-argocd-v0.10.0...meowhq-argocd-v0.11.0) (2025-02-22)
 
 
